@@ -13,7 +13,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 
 ## Code Structure
 
-### Conditional Deep Generative Models [With or Without Re-weighting]
+#### Conditional Deep Generative Models [With or Without Re-weighting]
 <small>
 
 | Model | Training |
@@ -24,7 +24,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 
 </small>
 
-### Unconditional Deep Generative Models
+#### Unconditional Deep Generative Models
 <small>
 
 | Model | Training |
@@ -36,7 +36,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Image Translation DGMs
+#### Image Translation DGMs
 <small>
 
 | Method | Code |
@@ -48,7 +48,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Causal DGMs
+#### Causal DGMs
 <small>
 
 | Model | Code |
@@ -59,7 +59,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Classifier and Oracle
+#### Classifier and Oracle
 <small>
 
 | Task | Code |
@@ -71,7 +71,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Sample Scripts for Training and Generation
+#### Sample Scripts for Training and Generation
 <small>
 
 | Model/Method | Training and Generation Scripts |
@@ -85,7 +85,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Metric Calculation
+#### Metric Calculation
 <small>
 
 | Object | File |
@@ -98,7 +98,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 </small>
 
 
-### Conda Environments
+#### Conda Environments
 We have the conda environments in `./conda_environments`.
 
 <small>
