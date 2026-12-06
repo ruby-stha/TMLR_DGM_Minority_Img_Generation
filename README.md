@@ -1,5 +1,15 @@
-We provide the code for the paper **Re-Examining the Impact of Observed Feature Correlations
-on Minority Image Generation** in this repository. Following are the details for the ***Code Structure*** and ***Datasets*** used.
+# Re-Examining the Impact of Observed Feature Correlations on Minority Image Generation
+[![TMLR 2026](https://img.shields.io/badge/TMLR-2026-blue.svg)](https://openreview.net/forum?id=0xAz4cvIiY)
+[![OpenReview](https://img.shields.io/badge/OpenReview-hJr9cnGL1d-8c1b13.svg)](https://openreview.net/forum?id=0xAz4cvIiY)
+
+Official repository for the **TMLR 2026** paper: **Re-Examining the Impact of Observed Feature Correlations on Minority Image Generation**  
+
+---
+## Overview
+
+Feature correlations in observed data lead to underrepresented minority samples whose feature combinations do not align with the majority. Deep generative models (DGMs) are increasingly used to synthesize these underrepresented images, *e.g.,* for explaining whether a classifier has inherited feature correlations, augmenting and balancing training data with such correlations, or representing specific interventional/counterfactual samples when observed correlation can be explained by causation. Despite this increasing use, there is currently a critical knowledge gap: *what is the impact of feature correlation on DGM’s ability to generate minority images, and to what extent can existing models mitigate this impact?* This paper is poised to reconcile this knowledge gap with a comprehensive evaluation framework spanning a broad range of modeling strategies, generation settings, metrics, and data, providing empirical evidence for unresolved gaps in minority image generation and potential directions towards solutions. With these, we advocate the need to prioritize systematic approaches to address the central challenge of feature correlation when training DGMs to synthesize images underrepresented in the observed data.
+
+---
 
 ## Code Structure
 
@@ -106,7 +116,7 @@ We have the conda environments in `./conda_environments`.
 <br>
 **Activate Conda Environment:** conda activate <environment_name>
 
-<br>
+---
 
 ## Datasets
 
