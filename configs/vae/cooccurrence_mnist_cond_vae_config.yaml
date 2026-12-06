@@ -1,0 +1,40 @@
+data_params:
+  dataset_name: cooccurrence_1x2
+  data_root: /shared/datasets/cooccurrence_1x2/
+  train_data_path: /shared/datasets/cooccurrence_1x2/splits/train_0.95.csv
+  val_data_path: /shared/datasets/cooccurrence_1x2/splits/val_0.95.csv
+  test_data_path: /shared/datasets/cooccurrence_1x2/splits/test.csv
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+  use_weighting: False # True for re-weighting
+  n_classes: 10
+
+vae_cls_params:
+  data_channels: 1
+  latent_dim:  32
+  use_labels: True #True for conditional and False for unconditional
+  n_labels: 20 # one-hot: 10 for the left digit, 10 for the right
+  final_encoder_size: 1
+  model_type: custom
+  img_hw: 64
+  img_size: [32, 64] # height, width
+  label_encoding: onehot
+  add_classifier_branch: False
+
+trainer_params:
+  max_epochs: 400
+  save_epochs: [200, 400] # also keep vae_chkpoint_epochN.ckpt at these epochs
+
+experiment_params:
+  LR: 0.0001
+  WD: 0.01
+  beta_val: 0.005
+  kl_warmup_epochs: 0 # beta fixed at beta_val from the first step
+  manual_seed: 100
+  model_type: custom
+
+log_params:
+  dir: "logs"
+  name: "VAE"
+  use_wandb: false

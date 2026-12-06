@@ -1,0 +1,18 @@
+data_params:
+  dataset_name: "mimic"
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim: 1024
+  img_hw: 224
+  n_classes: 2
+  n_groups: 4
+  final_encoder_size: 1
+  model_type: efficientnet_b1
+
+test_checkpoints:
+  #224x224
+  vae_from_lbl1: ./metrics/oracle_ckpts/mimic_224/disease/vae_chkpoint_lbl1.ckpt
+  lbl1_cls: ./metrics/oracle_ckpts/mimic_224/disease/cls_chkpoint_lbl1.ckpt
+  vae_from_lbl2: ./metrics/oracle_ckpts/mimic_224/age/vae_chkpoint_lbl2.ckpt
+  lbl2_cls: ./metrics/oracle_ckpts/mimic_224/age/cls_chkpoint_lbl2.ckpt

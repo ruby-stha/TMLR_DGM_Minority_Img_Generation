@@ -1,0 +1,2 @@
+### **Important!**
+The source code are largely referenced and adapted from [DiME](https://github.com/guillaumejs2403/DiME). DiME is provided under the MIT License. See `third_party/DiME/LICENSE.txt` for details.

@@ -1,0 +1,45 @@
+data_params:
+  dataset_name: "cmnist"
+  train_data_path: /home/all_data/cmnist/test/
+  val_data_path: /home/all_data/cmnist/test/
+  test_data_path: /home/all_data/cmnist/test/
+  train_batch_size: 32
+  val_batch_size: 64
+  test_batch_size: 50
+  # if img_hw in vae_cls_params is not the same as original img height and width, 
+  # add resize param with same value as img_hw
+  resize: 32
+  use_weighting: False
+  return_path: False
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim: 50
+  n_classes:  10
+  n_groups:  20
+  final_encoder_size: 1
+  model_type:  mlp-simple
+  img_hw: 28
+
+
+trainer_params:
+  max_epochs: 400
+
+
+experiment_params:
+  LR: 0.0001
+  WD: 0.01
+  beta_val: 0.25
+  manual_seed: 35
+
+
+log_params:
+  dir: "logs"
+  name: "VAE"
+
+
+test_checkpoints:
+  lbl1_vae: /home/all_logs/latent_opt_classifiers/arch_mlp/run1/2pct_lbl1_vae_chkpoint_best.ckpt
+  lbl1_cls: /home/all_logs/latent_opt_classifiers/arch_mlp/run1/2pct_lbl1_cls_chkpoint_best.ckpt
+  lbl2_vae: /home/all_logs/latent_opt_classifiers/arch_mlp/run1/2pct_lbl2_vae_chkpoint_best.ckpt
+  lbl2_cls: /home/all_logs/latent_opt_classifiers/arch_mlp/run1/2pct_lbl2_cls_chkpoint_best.ckpt

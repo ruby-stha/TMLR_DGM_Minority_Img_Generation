@@ -1,0 +1,48 @@
+data_params:
+  dataset_name: cooccurrence_1x2
+  data_root: /shared/datasets/cooccurrence_1x2/
+  train_data_path: /shared/datasets/cooccurrence_1x2/splits/train_0.95.csv
+  val_data_path: /shared/datasets/cooccurrence_1x2/splits/val_0.95.csv
+  test_data_path: /shared/datasets/cooccurrence_1x2/splits/test.csv
+  train_batch_size: 32
+  val_batch_size: 64
+  test_batch_size: 64
+  use_weighting: False
+  n_classes: 10
+
+
+vae_cls_params:
+  data_channels: 1
+  latent_dim: 128
+  n_classes:  10
+  n_groups:  100 # one group per ordered pair d1 * 10 + d2
+  final_encoder_size: 1
+  model_type: cnn-simple
+  img_hw: 64
+  img_size: [32, 64] # height, width
+
+
+trainer_params:
+  max_epochs: 100
+
+
+experiment_params:
+  LR: 0.0003
+  WD: 0.1
+  beta_val: 0.0025
+  manual_seed: 55
+  training_mode: lbl1 #{lbl1, lbl2}; lbl1=left digit; lbl2=right digit
+
+
+log_params:
+  dir: "logs"
+  name: "cls_latent_opt"
+  use_wandb: false
+
+
+# Uncomment only when testing classifier with test_cls.py; latent optimization reads the classifier
+# run directories (config and checkpoints) instead.
+# Either lbl1_cls or lbl2_cls depending on whether our training mode was lbl1 or lbl2.
+# test_checkpoints:
+#   vae: vae_ckpt_path
+#   lbl1_cls: lbl1_ckpt_path

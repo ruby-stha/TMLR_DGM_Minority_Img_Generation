@@ -1,0 +1,36 @@
+data_params:
+  dataset_name: cmnist
+  train_data_path: /shared/datasets/cmnist/5pct/train/
+  val_data_path: /shared/datasets/cmnist/5pct/valid/
+  test_data_path: /shared/datasets/cmnist/test/
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+  pad: True
+  use_weighting: True #True for naive with weighting and False for only naive
+  n_classes: 10
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim:  32
+  use_labels: True #True for conditional and False for unconditional
+  n_labels: 2  
+  n_groups:  20
+  final_encoder_size: 1
+  model_type: custom
+  img_hw: 28
+  add_classifier_branch: False # True with use_labels=False for uncondn VAE+cls trained with shared latent space
+
+trainer_params:
+  max_epochs: 400
+
+experiment_params:
+  LR: 0.0001
+  WD: 0.01
+  beta_val: 0.025
+  manual_seed: 100
+  model_type: custom
+
+log_params:
+  dir: "logs"
+  name: "VAE"

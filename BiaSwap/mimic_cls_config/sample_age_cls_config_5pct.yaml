@@ -1,0 +1,53 @@
+data_params:
+  dataset_name: "mimic"
+  train_data_path: "/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic"
+  val_data_path: "/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic"
+  test_data_path: "/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic"
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+  # if img_hw in vae_cls_params is not the same as original img height and width, 
+  # add resize param with same value as img_hw
+  resize: 224
+  use_weighting: False
+  bias_conflict_ratio: 0.05
+
+
+vae_cls_params:
+  data_channels: 1
+  latent_dim: 512
+  img_hw: 224 # don't forgot to add resize param in data_params if img_hw is different from original img dimensions
+  n_classes: 2
+  n_groups: 4
+  final_encoder_size: 1
+  model_type: resnet18
+
+
+trainer_params:
+  max_epochs: 200
+
+
+experiment_params:
+  LR: 0.001
+  WD: 0.0001
+  beta_val: 0.0025
+  manual_seed: 100
+  model_type: resnet18
+  use_weighting: False
+  type: vanilla_core_classifier
+
+log_params:
+  dir: "logs"
+  name: "VAE"
+
+som_params:
+  grid_size: 30
+  sigma: 4
+  LR: 0.1
+  neighborhood: "gaussian"
+  seed: 1200
+  train_iterations: 30000
+
+test_checkpoints:
+  vae: /wandb/others/run-20250118_145055-4tf5w58s_5pct_mimic_1channel/files/checkpoints/vae_chkpoint_best_by_acc.ckpt
+  main_cls: /wandb/others/run-20250118_145055-4tf5w58s_5pct_mimic_1channel/files/checkpoints/cls_chkpoint_best_by_acc.ckpt

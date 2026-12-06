@@ -1,0 +1,17 @@
+data_params:
+  dataset_name: "cmnist"
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim: 50
+  n_classes:  10
+  n_groups:  20
+  final_encoder_size: 1
+  model_type: mlp-simple
+  img_hw: 28
+
+test_checkpoints:
+  vae_from_lbl1: ./metrics/oracle_ckpts/cmnist/digit/vae_chkpoint_lbl1.ckpt
+  lbl1_cls: ./metrics/oracle_ckpts/cmnist/digit/cls_chkpoint_lbl1.ckpt
+  vae_from_lbl2: ./metrics/oracle_ckpts/cmnist/color/vae_chkpoint_lbl2.ckpt
+  lbl2_cls: ./metrics/oracle_ckpts/cmnist/color/cls_chkpoint_lbl2.ckpt

@@ -1,0 +1,44 @@
+data_params:
+  dataset_name: "mimic"
+  train_data_path: ["/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic", "/scratch/all_about_diffusion_model/mimic/latent_opt_two_cls/zips_randomz_mimic_balancedcls/Seed_1/pt5/Results/mimic_dime/CF"]
+  val_data_path: "/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic"
+  test_data_path: "/scratch/mimic-2.0/gcp/chexploration/datafiles/mimic"
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+  resize: 64
+  use_weighting: False
+  bias_conflict_ratio: 1 #bias_conflict_ratio=1 for balanced case
+
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim: 1024
+  img_hw: 64
+  n_classes: 2
+  n_groups: 4
+  final_encoder_size: 1
+  model_type: efficientnet_b1
+
+
+trainer_params:
+  max_epochs: 200
+
+
+experiment_params:
+  LR: 0.001
+  WD: 0.0001
+  beta_val: 0.0025
+  manual_seed: 100
+  training_mode: lbl1
+
+
+log_params:
+  dir: "logs"
+  name: "VAE"
+
+
+# Uncomment when testing classifier, but comment when training the classifier.
+# test_checkpoints:
+#   vae: vae_ckpt_path
+#   lbl1_cls: lbl1_ckpt_path

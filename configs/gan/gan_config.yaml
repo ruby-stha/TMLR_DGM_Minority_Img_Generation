@@ -1,0 +1,45 @@
+dataset:
+  name: cmnist # {cmnist, mimic}
+  data_root: /shared/datasets/cmnist/5pct/train/
+  bias_conflict_ratio: 0.05
+  image_size: 64
+  in_channels: 1
+  num_classes: 2
+
+model:
+  hidden_dim: 100
+  use_labels: true
+  # Set to 2 when use_labels is true for [label1, label2] condition value returned from get item function
+  num_label_channels: 2
+
+train:
+  epochs: 100
+  start_epoch: 0
+  batch_size: 64
+  lr_d: 0.0002
+  lr_g: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  num_workers: 2
+  pin_memory: true
+  drop_last: true
+  log_every: 10
+  save_every: 1
+  use_weighting: false
+  weighted_sampler_replacement: true
+  seed: 42
+  device: auto
+
+experiment:
+  name: exp000
+  root_dir: #enter here
+  sample_subdir: samples_dcgan
+  result_subdir: results_dcgan
+  sample_format: png
+
+wandb:
+  enabled: false
+  project: gan-training
+  entity: null
+  # Examples: null, online, offline, disabled
+  mode: null

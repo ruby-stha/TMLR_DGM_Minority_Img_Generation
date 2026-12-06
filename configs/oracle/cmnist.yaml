@@ -1,0 +1,36 @@
+data_params:
+  dataset_name: "cmnist"
+  train_data_path: "/shared/datasets/cmnist/5pct/train"
+  val_data_path: "/shared/datasets/cmnist/5pct/valid"
+  test_data_path: "/shared/datasets/cmnist/test"
+  train_batch_size: 32
+  val_batch_size: 64
+  test_batch_size: 64
+  use_weighting: False
+  pad: False
+
+vae_cls_params:
+  data_channels: 3
+  latent_dim: 50
+  n_classes:  10
+  n_groups:  20
+  final_encoder_size: 1
+  model_type: mlp-simple
+  img_hw: 28
+
+
+trainer_params:
+  max_epochs: 50
+
+
+experiment_params:
+  LR: 0.001
+  WD: 0.01
+  beta_val: 0.0025
+  manual_seed: 55
+  training_mode: lbl1 #{lbl1, lbl2}
+
+
+log_params:
+  dir: "logs"
+  name: "VAE"
