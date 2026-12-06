@@ -1,7 +1,5 @@
-We provide the codes for the paper **Re-Examining the Impact of Observed Feature Correlations
+We provide the code for the paper **Re-Examining the Impact of Observed Feature Correlations
 on Minority Image Generation** in this repository. Following are the details for the ***Code Structure*** and ***Datasets*** used.
-
-<br>
 
 ## Code Structure
 
@@ -15,19 +13,17 @@ on Minority Image Generation** in this repository. Following are the details for
 | Diffusion Model | `./diffusion_model/Conditional-Diffusions/image_train.py` |
 
 </small>
-<br>
 
-### Unconditional Deep Generative Models and Latent Optimization
+### Unconditional Deep Generative Models
 <small>
 
 | Model | Training |
 |---|---|
 | GAN | `./train_dcgan.py` |
 | VAE | `./train_vae.py` |
-| Diffusion Model | `./diffusion_latent_opt/mimic-cmnist-train-diffusion.py` |
+| Diffusion Model | `./diffusion_latent_opt/train_diffusion.py` |
 
 </small>
-<br>
 
 
 ### Image Translation DGMs
@@ -40,7 +36,6 @@ on Minority Image Generation** in this repository. Following are the details for
 | A^2 | [A2: Adaptive Augmentation for Effectively Mitigating Dataset Bias](https://github.com/anjaeju/A2-Adaptive-Augmentation-for-Effectively-Mitigating-Dataset-Bias) |
 
 </small>
-<br>
 
 
 ### Causal DGMs
@@ -52,7 +47,6 @@ on Minority Image Generation** in this repository. Following are the details for
 | CausalGAN | [mkocaoglu/CausalGAN](https://github.com/mkocaoglu/CausalGAN) |
 
 </small>
-<br>
 
 
 ### Classifier and Oracle
@@ -65,7 +59,7 @@ on Minority Image Generation** in this repository. Following are the details for
 | DiME guidance classifiers for CelebA (DenseNet-121) | `./diffusion_latent_opt/train_densenet_celeba.py` |
 
 </small>
-<br>
+
 
 ### Sample Scripts for Training and Generation
 <small>
@@ -79,9 +73,9 @@ on Minority Image Generation** in this repository. Following are the details for
 | Image Translation (BiaSwap) | `./BiaSwap/scripts` |
 
 </small>
-<br>
 
-### Metric Calcultion
+
+### Metric Calculation
 <small>
 
 | Object | File |
@@ -92,10 +86,10 @@ on Minority Image Generation** in this repository. Following are the details for
 | Oracle Checkpoints | [Google Drive Link](https://drive.google.com/file/d/1dZgZPp_Q5JIawZnSQLdmCkHB4V8Kym7v/view?usp=sharing) |
 
 </small>
-<br>
+
 
 ### Conda Environments
-We have the conda environments in  `./conda_environments`.
+We have the conda environments in `./conda_environments`.
 
 <small>
 
@@ -116,10 +110,10 @@ We have the conda environments in  `./conda_environments`.
 
 ## Datasets
 
-We leverage four datasets (Colored-MNIST, Co-occurrence MNIST, MIMIC-CXR, CelebA) for our analysis. Dataset files are available in `./data` within this code repository.
+We leverage four datasets (Colored-MNIST, Co-occurrence MNIST, MIMIC-CXR, CelebA) for our analysis. The data loaders are in `./data`.
 
 1. Colored-MNIST
-- Correlation Strengths 95%, 98%, 99%, and 99.5%: [here](https://drive.google.com/drive/folders/1JEOqxrhU_IhkdcRohdbuEtFETUxfNmNT). This is obtained from https://github.com/kakaoenterprise/Learning-Debiased-Disentangled.
+- Correlation strengths 95%, 98%, 99%, and 99.5%: [here](https://drive.google.com/drive/folders/1JEOqxrhU_IhkdcRohdbuEtFETUxfNmNT). This is obtained from https://github.com/kakaoenterprise/Learning-Debiased-Disentangled.
 - Balanced Version and Metric Calculation Dataset: [here](https://drive.google.com/file/d/1EuteZVpD6WyF2uvo4TDH67Y9a5KyZKMt/view?usp=sharing)
 
 2. Co-occurrence MNIST
@@ -130,6 +124,6 @@ We leverage four datasets (Colored-MNIST, Co-occurrence MNIST, MIMIC-CXR, CelebA
 - The policies of the MIMIC-CXR dataset prevents us from reuploading it. However, we have referenced the source of the MIMIC-CXR dataset from which the readers can easily access it after filling out the access form.
 
 4. CelebA
-- Reference: https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html 
+- Reference: https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html
 - We use the aligned images with the official train, validation and test partition, and keep only faces with blond or black hair. The two attributes are gender and hair color.
 - The versions are built by the data loaders, so only the original files are needed: a folder `img_align_celeba/` with the images, `list_eval_partition.csv` (columns `image_id`, `partition`) and `list_attr_celeba.csv` (the attribute list as CSV, first column `File_name`). The training and generation scripts take the folder that contains `img_align_celeba/` as the data directory.

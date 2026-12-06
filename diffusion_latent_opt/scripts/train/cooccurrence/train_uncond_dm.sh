@@ -21,7 +21,7 @@ DATA_DIR="$DATA_DIR"
 SEED=$seed
 FLAGS
 
-python mimic-cmnist-train-diffusion.py $MODEL_FLAGS $DIFFUSION_FLAGS $TRAIN_FLAGS \
+python train_diffusion.py $MODEL_FLAGS $DIFFUSION_FLAGS $TRAIN_FLAGS \
     --seed "${seed}" \
     --output_path "${OUTPUT_PATH}" \
     --data_dir "${DATA_DIR}" \

@@ -6,7 +6,7 @@ MODEL_FLAGS="--image_size 28 --attention_resolutions 7,4 --class_cond False --di
 OUTPUT_PATH="./diffusion_latent_opt/final/cmnist/seed${SEED}/diffusion_v2_resblock_updown_False_fp16_False_nhead2_iters50k/ddpm-cmnist-5pct"
 echo "Training diffusor"
 
-python mimic-cmnist-train-diffusion.py $TRAIN_FLAGS $MODEL_FLAGS \
+python train_diffusion.py $TRAIN_FLAGS $MODEL_FLAGS \
                                             --seed $SEED \
                                             --output_path $OUTPUT_PATH \
                                             --dataset_name 'cmnist' \

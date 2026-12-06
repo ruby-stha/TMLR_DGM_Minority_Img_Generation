@@ -9,7 +9,7 @@ MODEL_FLAGS="--image_size 64 --in_channels 1 --attention_resolutions 32,16,8 --c
 OUTPUT_PATH="./diffusion_latent_opt/final/mimic/seed_${SEED}/diff_steps_${DIFF_STEPS}_nheads_${NHEADS}_iters_${NITERS}/ddpm-mimic-pt5"
 echo "Training diffusor"
 
-python mimic-cmnist-train-diffusion.py $TRAIN_FLAGS $MODEL_FLAGS \
+python train_diffusion.py $TRAIN_FLAGS $MODEL_FLAGS \
                                             --seed $SEED \
                                             --output_path $OUTPUT_PATH \
                                             --data_dir '/home/all_data/mimic_64_all_ratios/0.5pct' \
