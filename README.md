@@ -66,7 +66,7 @@ Feature correlations in observed data lead to underrepresented minority samples 
 |---|---|
 | Training | `./train_cls.py` |
 | Testing | `./test_cls.py` |
-| DiME guidance classifiers for CelebA (DenseNet-121) | `./diffusion_latent_opt/train_densenet_celeba.py` |
+| DiME guidance classifiers, CelebA (DenseNet-121) | `./diffusion_latent_opt/train_densenet_celeba.py` |
 
 </small>
 
